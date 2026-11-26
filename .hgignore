@@ -1,0 +1,30 @@
+syntax: glob
+
+.git
+
+# ignore Gradle directory
+.gradle/
+gradle/
+
+# todo: ignore eclipse output and project files
+#.classpath
+#.project
+
+# ignore IDEA output and project files
+build/
+out/
+.idea/**
+*.iml
+*.ipr
+*.iws
+*.orig
+
+# ignore Eclipse output and project files
+bin/
+.settings/
+.classpath
+.project
+
+# ignore log directory and all log files
+logs/
+*.log
