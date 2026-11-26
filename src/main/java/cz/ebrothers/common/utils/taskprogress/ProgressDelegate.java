@@ -5,7 +5,7 @@ package cz.ebrothers.common.utils.taskprogress;
  * cancel request down into task. Which means, every cancelable task should be regularly
  * call {@code isCancelRequest} method.
  *
- * User: Jan Fryblík
+ * User: Liso_cz
  * Date: 27.09.2019
  * Time: 15:42
  */
@@ -17,9 +17,15 @@ public interface ProgressDelegate {
      * </p>
      * NOTE: call this method in background thread.
      *
-     * @param message
+     * @param message the progress message to display
      */
     void publishMessage(String message);
+    /**
+     * Displays a formatted progress message.
+     *
+     * @param pattern the message pattern
+     * @param args    the arguments for the pattern
+     */
     void publishMessage(String pattern, Object... args);
 
     /**
@@ -36,7 +42,7 @@ public interface ProgressDelegate {
     /**
      * Returns {@code true} if cancel of running task is requested by user.
      *
-     * @return
+     * @return {@code true} if cancel is requested
      */
     boolean isCancelRequest();
 

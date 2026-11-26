@@ -1,11 +1,11 @@
-package cz.ebrothers.common.utils;
+package cz.ebrothers.common.utils.io;
 
 import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 
 /**
- * User: Jan Fryblík Date: 03.11.2020 Time: 0:22
+ * User: Liso_cz Date: 03.11.2020 Time: 0:22
  */
 public final class ZipFileUtils {
 
@@ -14,10 +14,11 @@ public final class ZipFileUtils {
     }
 
     /**
-     * Returns {@code true} is stream is zip compressed.
+     * Returns {@code true} if the given stream is zip compressed.
      *
-     * @return
-     * @throws IOException
+     * @param stream the stream to check
+     * @return {@code true} if the stream is zip compressed
+     * @throws IOException if an I/O error occurs while reading the stream header
      */
     public static boolean isZipFile(BufferedInputStream stream) throws IOException {
         stream.mark(4);

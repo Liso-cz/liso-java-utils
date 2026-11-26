@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class NumberingThreadFactoryTest {
     @Test
-    void numbersThreadsFromOneAndPreservesTheirTask() {
+    void numbersThreadsFromOneAndPreservesTheirTask() throws InterruptedException {
         NumberingThreadFactory factory = new NumberingThreadFactory("worker-");
         AtomicBoolean ran = new AtomicBoolean();
         Runnable task = () -> ran.set(true);

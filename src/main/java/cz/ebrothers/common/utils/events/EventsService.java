@@ -52,7 +52,7 @@ import java.util.Set;
  * service.invokeEvent(ChangeListener.class, "Top", 100);
  * }</pre>
  *
- * User: Jan Fryblik
+ * User: Liso_cz
  * Date: 13.09.2018
  * Time: 1:42
  */
@@ -62,18 +62,25 @@ public class EventsService {
 
     private final List<Object> listeners;
 
+    /**
+     * Creates a new event service with an empty list of listeners.
+     */
     public EventsService() {
         this.listeners = new ArrayList<>();
     }
 
     /**
      * Registers listener - registers target object where event will be invoked.
+     *
+     * @param listener the listener object to register
      */
     public void registerEventHandler(Object listener) {
         listeners.add(listener);
     }
     /**
      * Unregisters listener - unregisters target object from listeners list.
+     *
+     * @param listener the listener object to unregister
      */
     public void unregisterEventHandler(Object listener) {
         listeners.remove(listener);

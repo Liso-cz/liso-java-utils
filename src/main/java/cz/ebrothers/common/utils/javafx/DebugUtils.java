@@ -1,7 +1,6 @@
-package cz.ebrothers.common.utils;
+package cz.ebrothers.common.utils.javafx;
 
 import cz.ebrothers.common.utils.collection.CollectionUtils;
-import cz.ebrothers.common.utils.javafx.FxUtils;
 import javafx.collections.ObservableList;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -15,7 +14,7 @@ import static cz.ebrothers.common.utils.javafx.FxUtils.visitChildrenTree;
 /**
  * JavaFX utility methods for more comfortable debugging. Such as printing values into console, dummy event binding etc.
  *
- * User: Jan Fryblik Date: 25.3.2015 Time: 16:20
+ * User: Liso_cz Date: 25.3.2015 Time: 16:20
  */
 public final class DebugUtils {
 
@@ -51,6 +50,11 @@ public final class DebugUtils {
 		}
 	}
 
+	/**
+	 * Prints the CSS style classes of the given node to the console.
+	 *
+	 * @param node the node whose style classes are printed
+	 */
 	public static void printStyleClasses(Node node) {
 		ObservableList<String> styleClass = node.getStyleClass();
 
@@ -66,6 +70,9 @@ public final class DebugUtils {
 		System.out.println(node.toString() + " = " + styles);
 	}
 
+	/**
+	 * Prints the current stack trace to the console.
+	 */
 	public static void printStackTrace() {
 		Exception exception = new Exception();
 		exception.printStackTrace();
@@ -89,6 +96,11 @@ public final class DebugUtils {
 		}
 	}
 
+	/**
+	 * Prints each object in the given list to the console with its position.
+	 *
+	 * @param list the list to print
+	 */
 	public static void printCollection(List<?> list) {
 		for (int i = 0; i < list.size(); i++) {
 			Object o = list.get(i);
@@ -96,13 +108,30 @@ public final class DebugUtils {
 		}
 	}
 
+	/**
+	 * Prints information about the given node to the console.
+	 *
+	 * @param node the node to print info about
+	 */
 	public static void printNodeInfo(Node node) {
 		System.out.println("JavaFX Node Info = " + node.toString());
 	}
 
+	/**
+	 * Dumps the node tree starting at the given node to the console.
+	 *
+	 * @param n the root node to dump
+	 */
 	public static void dump(Node n) {
 		dump(n, 0);
 	}
+
+	/**
+	 * Dumps the node tree starting at the given node to the console, indented by depth.
+	 *
+	 * @param n     the root node to dump
+	 * @param depth the current indentation depth
+	 */
 	public static void dump(Node n, int depth) {
 		for (int i = 0; i < depth; i++) System.out.print("  ");
 		if (n instanceof Parent)

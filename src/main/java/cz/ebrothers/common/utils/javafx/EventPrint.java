@@ -1,4 +1,4 @@
-package cz.ebrothers.common.utils;
+package cz.ebrothers.common.utils.javafx;
 
 import javafx.event.EventHandler;
 import javafx.scene.Node;
@@ -6,10 +6,16 @@ import javafx.scene.input.DragEvent;
 import javafx.scene.input.MouseEvent;
 
 /**
- * User: Jan Fryblík Date: 2/12/15 Time: 9:25 AM
+ * Utility for binding debug event handlers to JavaFX nodes, printing mouse and drag events to the console.
  */
 public class EventPrint
 {
+	/**
+	 * Creates a new event print utility.
+	 */
+	public EventPrint() {
+	}
+
 	private static EventHandler<MouseEvent> mouseHandler = new EventHandler<MouseEvent>() {
 
 		@Override
@@ -34,6 +40,11 @@ public class EventPrint
 		}
 	};
 
+	/**
+	 * Binds the debug mouse and drag event handlers to the given node.
+	 *
+	 * @param node the node to bind events to
+	 */
 	public static void bindAllEvents(Node node) {
 //		node.addEventFilter(MouseEvent.MOUSE_PRESSED, mouseHandler);
 //		node.addEventFilter(MouseEvent.MOUSE_RELEASED, mouseHandler);

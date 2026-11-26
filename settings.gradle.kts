@@ -1,1 +1,1 @@
-rootProject.name = "liso-java-utils"
+rootProject.name = "Liso_cz-java-utils"

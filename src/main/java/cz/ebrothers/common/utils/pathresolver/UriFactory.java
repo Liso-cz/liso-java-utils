@@ -5,7 +5,7 @@ import java.net.URISyntaxException;
 import java.net.URL;
 
 /**
- * User: Jan Fryblik
+ * User: Liso_cz
  * Date: 15.11.2018
  * Time: 0:48
  */
@@ -16,14 +16,33 @@ public class UriFactory {
     private final transient ClassLoader classLoader;
     private final VariablesExpander expander;
 
+    /**
+     * Creates a new {@link UriFactory} with the given class loader and a default {@link VariablesExpander}.
+     *
+     * @param classLoader the class loader used to resolve classpath resources
+     */
     public UriFactory(ClassLoader classLoader) {
         this(classLoader, new VariablesExpander());
     }
+
+    /**
+     * Creates a new {@link UriFactory} with the given class loader and variable expander.
+     *
+     * @param classLoader the class loader used to resolve classpath resources
+     * @param expander    the variable expander used to expand URI specs
+     */
     public UriFactory(ClassLoader classLoader, VariablesExpander expander) {
         this.classLoader = classLoader;
         this.expander = expander;
     }
 
+    /**
+     * Creates a new URI from the given specification, expanding variables and fixing path separators.
+     *
+     * @param spec the URI specification
+     * @return the created URI, or {@code null} if a classpath resource is not found
+     * @throws URISyntaxException if the specification cannot be parsed as a URI
+     */
     public URI newURI(String spec) throws URISyntaxException {
         String expanded = expand(spec);
         String fixed = fixBackslashesToSlashes(expanded);

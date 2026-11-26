@@ -1,3 +1,5 @@
+import org.gradle.jvm.toolchain.JavaLanguageVersion
+
 plugins {
     id("java")
     id("maven-publish")
@@ -22,6 +24,7 @@ dependencies {
 
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 tasks.test {
@@ -29,11 +32,14 @@ tasks.test {
 }
 
 javafx {
-    version = "21.0.6"
+    version = "27.0.1.1"
     modules = listOf("javafx.controls", "javafx.fxml")
 }
 
 java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(27)
+    }
     withJavadocJar()
     withSourcesJar()
 }
